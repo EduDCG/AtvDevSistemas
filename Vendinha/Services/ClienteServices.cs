@@ -37,12 +37,7 @@ public class ClienteService
     }
     public List<Cliente> Consultar(string pesquisa, int page = 1)
     { 
-        bool FiltrarCliente(Cliente a)
-        {
-            return a.Nome.Contains(pesquisa);
-        }
-        var clientes = Consultar();
-        int pageSize = 20;
+        int pageSize = 10;
         int skip = (page - 1) * pageSize;
 
         var resultado = context.Clientes
@@ -53,12 +48,7 @@ public class ClienteService
             .OrderBy(x => x.Nome)
             .Skip(skip)
             .Take(pageSize);
-
-        var resultado2 = from cliente in clientes
-            where cliente.Nome.Contains(pesquisa)
-            orderby cliente.Nome
-            select cliente;
-
+        
             return resultado.ToList();
         }
 
@@ -75,24 +65,81 @@ public class ClienteService
             context.SaveChanges(); // Commit
             return true;
         }
+        
+        
+        // validar CPF
+        private bool ValidarCpf(string cpf)
+        {
+            // verifica se tem 11 caracteres e se todos são números
+            if (cpf.Length != 11 || !cpf.All(char.IsDigit))
+                return false;
 
-        public bool Validar(Cliente aluno,
+            // verifica se só possui 1 número repetido
+            if (cpf.Distinct().Count() == 1)
+                return false;
+
+            // calcula primeiro dígito
+            int soma = 0;
+            for (int i = 0; i < 9; i++)
+            {
+                // transforma em inteiro os caractéres e multiplica
+                int digito = int.Parse(cpf[i].ToString());
+                soma += digito * (10 - i);
+            }
+
+            int resto = soma % 11;
+            int primeiroDigito = resto < 2 ? 0 : 11 - resto;
+
+            if (int.Parse(cpf[9].ToString()) != primeiroDigito)
+                return false;
+
+            // calcula segundo dígito, incluindo o primeiro dígito verificador
+            soma = 0;
+            for (int i = 0; i < 10; i++)
+            {
+                int digito = int.Parse(cpf[i].ToString());
+                soma += digito * (11 - i);
+            }
+
+            resto = soma % 11;
+            int segundoDigito = resto < 2 ? 0 : 11 - resto;
+
+            if (int.Parse(cpf[10].ToString()) != segundoDigito)
+                return false;
+
+            return true;
+        }
+        
+
+        public bool Validar(Cliente cliente,
             out List<ValidationResult> erros)
         {
-            var vcontext = new ValidationContext(aluno);
+            var vcontext = new ValidationContext(cliente);
             erros = new List<ValidationResult>();
-            var valida = Validator.TryValidateObject(aluno, vcontext, erros, true);
+            var valida = Validator.TryValidateObject(cliente, vcontext, erros, true);
+            
+            if (!string.IsNullOrEmpty(cliente.CPF))
+            {
+                cliente.CPF = cliente.CPF.Replace(".", "").Replace("-", "").Trim(); 
 
-            var existente = context.Clientes.Any(a => a.CPF == aluno.CPF);
+                if (!ValidarCpf(cliente.CPF))
+                {
+                    erros.Add(new ValidationResult($"O CPF {cliente.CPF} é inválido", ["CPF"]));
+                    valida = false;
+                }
+            }
+
+            // busca e verifica se já existe CPF na lista clientes
+            var existente = context.Clientes.Any(a => a.CPF == cliente.CPF);
 
             if (existente)
             {
-                erros.Add(new ValidationResult($"O código {aluno.CPF} já existe",
-                    ["CPF"]));
+                erros.Add(new ValidationResult($"O código {cliente.CPF} já existe", ["CPF"]));
                 valida = false;
             }
 
             return valida;
     }
+
 }
     
