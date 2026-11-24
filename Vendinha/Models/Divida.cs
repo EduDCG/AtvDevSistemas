@@ -4,7 +4,6 @@ namespace Vendinha.Models;
 
 public class Divida
 {
-    [Key]
     public int Id { get; set; }
     
     [Required]
@@ -13,7 +12,7 @@ public class Divida
     public bool Paga { get; set; } = false;
     
     public DateTime DataCriacao { get; set; } = DateTime.UtcNow;
-    public DateTime DataPagamento;
+    public DateTime DataPagamento { get; set; }
     
     [Required]
     public string CPF { get; set; } = string.Empty;

@@ -5,7 +5,6 @@ namespace Vendinha.Models;
 public class Cliente
 {
     
-    [Key]
     [Required, StringLength(11)]
     public String CPF { get; set; }
     
