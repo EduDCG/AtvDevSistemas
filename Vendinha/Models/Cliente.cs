@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
+
 namespace Vendinha.Models;
 
 public class Cliente
@@ -40,5 +41,16 @@ public class Cliente
         }
     }
 
-    public List<Divida> Dividas { get; set; } = new();
+    public List<Divida> Dividas { get; set; }
+
+    public float TotalDividas
+    {
+        get
+        {
+            return Dividas
+                .Where(d => !d.Paga)
+                .Sum(d => d.Valor);
+        }
+    }
+    
 }
