@@ -49,4 +49,31 @@ public class ClientesController : ControllerBase
         return UnprocessableEntity(erros);
     }
     
+    // PUT
+    [HttpPut]
+    public IActionResult Atualizar([FromBody] Cliente cliente)
+    {
+        var sucesso = service.Atualizar(cliente, out var erros);
+        if (sucesso)
+        {
+            return Ok(cliente);
+        }
+
+        return UnprocessableEntity(erros);
+    }
+    
+    // DELETE
+    // DELETE
+    [HttpDelete]
+    public IActionResult Excluir([FromBody] Cliente cliente)
+    {
+        var sucesso = service.Excluir(cliente.CPF, out var erros);
+        if (sucesso)
+        {
+            return Ok(new { mensagem = "Cliente excluído com sucesso." });
+        }
+
+        return UnprocessableEntity(erros);
+    }
+    
 }

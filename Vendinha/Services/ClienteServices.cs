@@ -78,8 +78,7 @@ public class ClienteService
     
     
     // criar cliente
-    public bool Criar(Cliente cliente,
-        out List<ValidationResult> erros)
+    public bool Criar(Cliente cliente, out List<ValidationResult> erros)
     {
         if (!Validar(cliente, out erros))
         {
@@ -91,8 +90,44 @@ public class ClienteService
         context.SaveChanges(); // Commit
         return true;
     }
-        
-        
+    
+    
+    // atualizar cliente
+    public bool Atualizar(Cliente cliente, out List<ValidationResult> erros)
+    {
+        if (!Validar(cliente, out erros, atualizacao: true))
+        {
+            return false;
+        }
+
+        var existente = context.Clientes.First(c => c.CPF == cliente.CPF);
+        existente.Nome = cliente.Nome;
+        existente.DataNascimento = cliente.DataNascimento.Date.ToUniversalTime();
+        existente.Email = cliente.Email;
+
+        context.SaveChanges();
+        return true;
+    }
+    
+    // excluir cliente
+    public bool Excluir(string cpf, out List<ValidationResult> erros)
+    {
+        erros = new List<ValidationResult>();
+        cpf = cpf?.Replace(".", "").Replace("-", "").Trim();
+
+        var existente = context.Clientes.FirstOrDefault(c => c.CPF == cpf);
+        if (existente == null)
+        {
+            erros.Add(new ValidationResult($"Cliente com CPF {cpf} não encontrado", ["CPF"]));
+            return false;
+        }
+
+        var dividas = context.Dividas.Where(d => d.CPF == cpf).ToList();
+        context.Dividas.RemoveRange(dividas);
+        context.Clientes.Remove(existente);
+        context.SaveChanges();
+        return true;
+    }
         
     // validar CPF
     private bool ValidarCpf(string cpf)
@@ -141,7 +176,8 @@ public class ClienteService
         
     // validar cliente
     public bool Validar(Cliente cliente,
-        out List<ValidationResult> erros)
+        out List<ValidationResult> erros,
+        bool atualizacao = false)
     {
         var vcontext = new ValidationContext(cliente);
         erros = new List<ValidationResult>();
@@ -156,14 +192,33 @@ public class ClienteService
                 erros.Add(new ValidationResult($"O CPF {cliente.CPF} é inválido", ["CPF"]));
                 valida = false;
             }
+            
         }
 
         // busca e verifica se já existe CPF na lista clientes
         var existente = context.Clientes.Any(a => a.CPF == cliente.CPF);
-
-        if (existente)
+        
+        if (!atualizacao && existente)
         {
-            erros.Add(new ValidationResult($"O código {cliente.CPF} já existe", ["CPF"]));
+            erros.Add(new ValidationResult($"O CPF {cliente.CPF} já existe", ["CPF"]));
+            valida = false;
+        }
+        
+        if (atualizacao && !existente)
+        {
+            erros.Add(new ValidationResult($"Cliente com CPF {cliente.CPF} não encontrado", ["CPF"]));
+            valida = false;
+        }
+        
+        if (string.IsNullOrWhiteSpace(cliente.Nome))
+        {
+            erros.Add(new ValidationResult("O nome é obrigatório", ["Nome"]));
+            valida = false;
+        }
+
+        if (cliente.DataNascimento == DateTime.MinValue)
+        {
+            erros.Add(new ValidationResult("A data de nascimento é obrigatória", ["DataNascimento"]));
             valida = false;
         }
 

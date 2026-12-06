@@ -9,18 +9,17 @@ public class Cliente
     [Required, StringLength(11)]
     public string CPF { get; set; }
     
-    [Required, StringLength(200)]
-    public string Nome { get; set; }
+    [StringLength(200)]
+    public string Nome { get; set; } = string.Empty;
     
-    [Required]
     public DateTime DataNascimento { get; set; }
     
     private string? _email;
     [EmailAddress]
-    public String Email
+    public String? Email
     {
         get { return _email; }
-        set { _email = value?.ToLower().Trim(); }
+        set { _email = string.IsNullOrWhiteSpace(value) ? null : value.ToLower().Trim(); }
     }
 
     public int Idade
