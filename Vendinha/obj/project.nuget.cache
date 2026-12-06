@@ -1,10 +1,9 @@
 {
   "version": 2,
-  "dgSpecHash": "k/mr8JhP29I=",
+  "dgSpecHash": "3+oteyGhWfY=",
   "success": true,
   "projectFilePath": "/home/eduardo/RiderProjects/Vendinha/Vendinha/Vendinha.csproj",
   "expectedPackageFiles": [
-    "/home/eduardo/.nuget/packages/microsoft.aspnetcore.openapi/10.0.0/microsoft.aspnetcore.openapi.10.0.0.nupkg.sha512",
     "/home/eduardo/.nuget/packages/microsoft.entityframeworkcore/10.0.0/microsoft.entityframeworkcore.10.0.0.nupkg.sha512",
     "/home/eduardo/.nuget/packages/microsoft.entityframeworkcore.abstractions/10.0.0/microsoft.entityframeworkcore.abstractions.10.0.0.nupkg.sha512",
     "/home/eduardo/.nuget/packages/microsoft.entityframeworkcore.analyzers/10.0.0/microsoft.entityframeworkcore.analyzers.10.0.0.nupkg.sha512",
@@ -22,7 +21,6 @@
     "/home/eduardo/.nuget/packages/microsoft.extensions.logging.abstractions/10.0.14/microsoft.extensions.logging.abstractions.10.0.14.nupkg.sha512",
     "/home/eduardo/.nuget/packages/microsoft.extensions.options/10.0.14/microsoft.extensions.options.10.0.14.nupkg.sha512",
     "/home/eduardo/.nuget/packages/microsoft.extensions.primitives/10.0.14/microsoft.extensions.primitives.10.0.14.nupkg.sha512",
-    "/home/eduardo/.nuget/packages/microsoft.openapi/3.11.0/microsoft.openapi.3.11.0.nupkg.sha512",
     "/home/eduardo/.nuget/packages/modelcontextprotocol/2.4.0/modelcontextprotocol.2.4.0.nupkg.sha512",
     "/home/eduardo/.nuget/packages/modelcontextprotocol.aspnetcore/2.4.0/modelcontextprotocol.aspnetcore.2.4.0.nupkg.sha512",
     "/home/eduardo/.nuget/packages/modelcontextprotocol.core/2.4.0/modelcontextprotocol.core.2.4.0.nupkg.sha512",

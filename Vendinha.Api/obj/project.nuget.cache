@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "Fb2XgJ6CLjM=",
+  "dgSpecHash": "89GhIhtkhho=",
   "success": true,
   "projectFilePath": "/home/eduardo/RiderProjects/Vendinha/Vendinha.Api/Vendinha.Api.csproj",
   "expectedPackageFiles": [
@@ -22,7 +22,7 @@
     "/home/eduardo/.nuget/packages/microsoft.extensions.logging.abstractions/10.0.14/microsoft.extensions.logging.abstractions.10.0.14.nupkg.sha512",
     "/home/eduardo/.nuget/packages/microsoft.extensions.options/10.0.14/microsoft.extensions.options.10.0.14.nupkg.sha512",
     "/home/eduardo/.nuget/packages/microsoft.extensions.primitives/10.0.14/microsoft.extensions.primitives.10.0.14.nupkg.sha512",
-    "/home/eduardo/.nuget/packages/microsoft.openapi/3.11.0/microsoft.openapi.3.11.0.nupkg.sha512",
+    "/home/eduardo/.nuget/packages/microsoft.openapi/2.0.0/microsoft.openapi.2.0.0.nupkg.sha512",
     "/home/eduardo/.nuget/packages/modelcontextprotocol/2.4.0/modelcontextprotocol.2.4.0.nupkg.sha512",
     "/home/eduardo/.nuget/packages/modelcontextprotocol.aspnetcore/2.4.0/modelcontextprotocol.aspnetcore.2.4.0.nupkg.sha512",
     "/home/eduardo/.nuget/packages/modelcontextprotocol.core/2.4.0/modelcontextprotocol.core.2.4.0.nupkg.sha512",
@@ -30,5 +30,18 @@
     "/home/eduardo/.nuget/packages/npgsql.entityframeworkcore.postgresql/10.0.0/npgsql.entityframeworkcore.postgresql.10.0.0.nupkg.sha512",
     "/home/eduardo/.nuget/packages/microsoft.aspnetcore.app.ref/10.0.14/microsoft.aspnetcore.app.ref.10.0.14.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Microsoft.OpenApi' 2.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc",
+      "projectPath": "/home/eduardo/RiderProjects/Vendinha/Vendinha.Api/Vendinha.Api.csproj",
+      "warningLevel": 1,
+      "filePath": "/home/eduardo/RiderProjects/Vendinha/Vendinha.Api/Vendinha.Api.csproj",
+      "libraryId": "Microsoft.OpenApi",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    }
+  ]
 }

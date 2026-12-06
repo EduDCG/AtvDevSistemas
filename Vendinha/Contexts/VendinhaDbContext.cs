@@ -24,10 +24,24 @@ public class VendinhaDbContext : DbContext
         var entityCliente = modelBuilder.Entity<Cliente>();
         // mapeamento
         entityCliente.ToTable("clientes");
+        entityCliente.Property(c => c.CPF).HasColumnName("cpf");
         entityCliente.Property(c => c.Nome).HasColumnName("nome");
         entityCliente.Property(c => c.DataNascimento).HasColumnName("datanascimento");
         entityCliente.Property(c => c.Email).HasColumnName("email");
         entityCliente.HasKey(c => c.CPF);
+
+        var entityDivida = modelBuilder.Entity<Divida>();
+        entityDivida.ToTable("dividas");
+        entityDivida.Property(d => d.Id).HasColumnName("id");
+        entityDivida.Property(d => d.Valor).HasColumnName("valor");
+        entityDivida.Property(d => d.Paga).HasColumnName("paga");
+        entityDivida.Property(d => d.DataCriacao).HasColumnName("datacriacao");
+        entityDivida.Property(d => d.DataPagamento).HasColumnName("datapagamento");
+        entityDivida.Property(d => d.CPF).HasColumnName("cpf");
+        
+        entityCliente.HasMany(c => c.Dividas)
+            .WithOne()
+            .HasForeignKey(d => d.CPF);
 
         base.OnModelCreating(modelBuilder);
     }
