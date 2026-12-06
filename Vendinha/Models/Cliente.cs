@@ -7,22 +7,20 @@ public class Cliente
 {
     
     [Required, StringLength(11)]
-    public String CPF { get; set; }
+    public string CPF { get; set; }
     
-    [Required]
-    public String Nome { get; set; }
+    [Required, StringLength(200)]
+    public string Nome { get; set; }
     
     [Required]
     public DateTime DataNascimento { get; set; }
     
+    private string? _email;
     [EmailAddress]
     public String Email
     {
-        get;
-        set
-        {
-            this.Email = value.ToLower().Trim();
-        }
+        get { return _email; }
+        set { _email = value?.ToLower().Trim(); }
     }
 
     public int Idade
@@ -41,7 +39,7 @@ public class Cliente
         }
     }
 
-    public List<Divida> Dividas { get; set; }
+    public List<Divida> Dividas { get; set; } = new();
 
     public float TotalDividas
     {
