@@ -14,7 +14,7 @@ public class Divida
     public DateTime DataCriacao { get; set; } = DateTime.UtcNow;
     public DateTime DataPagamento { get; set; }
     
-    [Required]
+    
     public string CPF { get; set; } = string.Empty;
 
 }

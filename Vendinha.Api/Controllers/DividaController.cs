@@ -35,10 +35,10 @@ public class DividasController : ControllerBase
     }
     
     // PATCH
-    [HttpPatch("{id}/pagar")]
-    public IActionResult Pagar(int id)
+    [HttpPatch("pagar")]
+    public IActionResult Pagar([FromBody] Divida divida)
     {
-        if (service.MarcarComoPaga(id, out var erros))
+        if (service.MarcarComoPaga(divida.Id, out var erros))
         {
             return Ok(new { mensagem = "Dívida marcada como paga com sucesso." });
         }
