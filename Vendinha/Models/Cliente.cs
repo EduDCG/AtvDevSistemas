@@ -14,12 +14,22 @@ public class Cliente
     
     public DateTime DataNascimento { get; set; }
     
-    private string? _email;
+    private string? email;
     [EmailAddress]
-    public String? Email
+    public string? Email
     {
-        get { return _email; }
-        set { _email = string.IsNullOrWhiteSpace(value) ? null : value.ToLower().Trim(); }
+        get { return this.email; }
+        set
+        {
+            if (value != null)
+            {
+                this.email = value.ToLower().Trim();
+            }
+            else
+            {
+                this.email = null;
+            }
+        }
     }
 
     public int Idade
